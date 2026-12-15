@@ -1,5 +1,12 @@
+:root{
+    --mainBorder: 3px solid #000;
+    --mainBackground: #89ce94;
+    --secondaryBackground: #417b5a;
+    --secondaryBorder: 5px solid #1f2041;
+    --padding: 30px;
+}
 header {
-    background: url(../images/realLogo.png) no-repeat left / 15vi #89CE94;
+    background: url(../images/realLogo.png) no-repeat left / 15vi var(--mainBackground);
     border: 5px solid #1F2041;
 }
 
@@ -12,8 +19,8 @@ main{
     flex-wrap: wrap;
     flex-direction: column;
     section{
-        font-size: 3vi;
-        border: 5px solid #1F2041;
+        font-size: 1.5em;
+        border: var(--secondaryBorder);
         margin: 20px;
         padding: 3px;
         #image1{
@@ -27,7 +34,7 @@ main{
     }
 }
 body {
-    background-color: #89CE94;
+    background-color: var(--mainBackground);
 }
 
 html {}
@@ -45,15 +52,15 @@ nav {
         li {
             list-style: none;
             display: inline;
-            padding: 30px;
+            padding: var(--padding);
 
-            &:nth-of-type(4) {
+             &:nth-of-type(4) {
                 display: none;
             }
 
             &:last-of-type {
                 display: none;
-            }
+            } 
         }
     }
 }
@@ -62,9 +69,132 @@ ul {
     li {
         list-style: none;
         display: inline;
-        padding: 30px;
+        padding: var(--padding);
     }
 }
+table,
+th,
+td {
+    
+    border: var(--mainBorder);
+    background-color: white;
+}
+.grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--secondaryBackground);
+}
+.grid h3{
+    grid-column: 2;
+    font-size: 1em;
+}
+.grid p{
+    grid-column: 2;
+    font-size: 1em;
+}
+div.grid{
+    border: var(--mainBorder);
+    margin: 5px;
+}
+#testimonials{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+#test1,
+#test2,
+#test3 {
+    border: var(--mainBorder);
+    margin-inline-start: 50px;
+    border-radius: 10px;
+    font-size: 20px;
+    background-color: var(--secondaryBackground);
+    display: flex;
+    h3{
+        margin-inline-start: 10px;
+        margin-inline-end: 10px;
+    }
+    p{
+        margin-inline-start: 10px;
+        margin-inline-end: 10px;
+    }
+}
+form{
+    display: grid;
+    grid-template-columns: 1fr;
+    border: var(--mainBorder);
+    padding: 15px;
+}
+
+
 
 @media (min-width: 768px) {
-}
+    .grid{
+        grid-template-columns: 250px 1fr;
+    }
+    .grid h3{
+        font-size: 2em;
+        grid-column: 2;
+        text-align: center;
+    }
+    .grid p {
+        font-size: 1.3em;
+        grid-column: 2;
+        
+    }
+    .grid img{
+        padding: 50px 10px 0px;
+    }
+    nav{
+        ul{
+            li{
+                &:nth-of-type(4){
+                    display: inline;
+                }
+                &:last-of-type{
+                    display: inline;
+                }
+            }
+        }
+    }
+    #testimonials{
+        
+    }
+    #test1,
+    #test2,
+    #test3{
+        display: block;
+    }
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 15px;
+        border: var(--mainBorder);
+        label[for=name],
+        label[for=mail]{
+            grid-column: 1;
+            text-align: right;
+        }
+        input[type=text],
+        input[type=email]{
+            grid-column: 2;
+        }
+        #spanForm{
+            grid-column: 3;
+            border: var(--mainBorder);
+        }
+        label[for=review],
+        textarea{
+            grid-column: 2;
+            
+        }
+        input[type=submit]{
+            grid-column: 2;
+        }
+        fieldset{
+
+        }
+
+    }
+    
+    }

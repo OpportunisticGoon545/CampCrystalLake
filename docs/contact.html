@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device=width, initial-scale=1.0">
     <title>Camp Crystal Lake Campsite</title>
     <link rel="stylesheet" href="styles/site.css">
 </head>
@@ -24,7 +25,35 @@
         </nav>
     </header>
     <main>
-
+        <form>
+            <label for="name" >
+                Full name:
+            </label>
+            <input type="text" id="name" name="name" placeholder="full name" size="60">
+            <label for="mail">
+                Email:
+            </label>
+            <input type="email" id="mail" name="mail" placeholder="placeholder@email.com" size="40">
+            <fieldset id="spanForm"><input type="radio" id="camping" name="choice" value="1">
+            <label for="camping">Camping</label><br>
+            <input type="radio" id="summercamp" name="choice" value="2">
+            <label for="summercamp">Summer Camp</label><br>
+            <input type="radio" id="cabin" name="choice" value="3">
+            <label for="cabin">Cabin</label>
+            </fieldset>
+            <label for="review">Leave your review here</label>
+            <textarea id="review" name="review" rows="3" cols="50"></textarea>
+            <fieldset>
+                <label for="reviewType">Choose your review type</label>
+                <select name="reviewType" id="reviewType">
+                    
+                    <option value="positive">Positive</option>
+                    <option value="negative">Negative</option>
+                    <option value="mixed">Mixed</option>
+                </select>
+            </fieldset>
+            <input type="submit" value="Done">
+        </form>
     </main>
     <footer>
         <ul>
